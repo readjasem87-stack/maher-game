@@ -35,11 +35,29 @@ input,select{width:100%;padding:11px;margin:8px 0;border-radius:8px;border:1px s
     <div class="bal">الرصيد: <span id="pts">30</span> ل.س</div>
     <button class="t-btn t-dep" onclick="openD()">➕ شحن</button>
   </div>
-  <div class="ad">مساحة إعلان علوي (320x50)</div>
+  <div class="ad"><script>
+  atOptions = {
+    'key' : '48e0d8240ed11d20fd9e8f6a0162ba56',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/48e0d8240ed11d20fd9e8f6a0162ba56"></script></div>
   <div class="wrap"><div class="ptr"></div><canvas id="w" width="300" height="300"></canvas></div>
   <div class="msg" id="msg">هدية البداية 30 ل.س! تكلفة اللفة 10 ل.س</div>
   <button class="btn" id="sBtn" onclick="spin()">🎯 أدر العجلة (10 ل.س)</button>
-  <div class="ad">مساحة إعلان سفلي (300x250)</div>
+  <div class="ad"><script>
+  atOptions = {
+    'key' : 'd8a9d080e2235c0d5eae63967ce6afa7',
+    'format' : 'iframe',
+    'height' : 250,
+    'width' : 300,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/d8a9d080e2235c0d5eae63967ce6afa7"></script></div>
   <button class="btn btn-w" onclick="openW()">💰 سحب الأرباح (الحد الأدنى 2500 ل.س)</button>
 </div>
 <div class="modal" id="wMod"><div class="m-in"><h3>طلب سحب الأرباح</h3><p style="font-size:.85rem;color:#94a3b8">الحد الأدنى للسحب هو 2500 ل.س</p><input type="text" id="wal" placeholder="أدخل رقم شام كاش أو المحفظة"><button class="btn" onclick="subW()">تأكيد السحب</button><button class="btn" style="background:#475569" onclick="closeM('wMod')">إلغاء</button><div class="msg" id="wMsg"></div></div></div>
