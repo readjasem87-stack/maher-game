@@ -13,7 +13,6 @@ body{background:#0b1120;color:#f8fafc;margin:0;padding:12px;display:flex;flex-di
 .t-btn{background:#334155;border:none;color:#fff;padding:6px 10px;border-radius:8px;cursor:pointer;font-size:.85rem;font-weight:bold}
 .t-dep{background:#0284c7}
 .ad{width:100%;margin:10px 0;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.ad iframe{border:none;overflow:hidden;display:block}
 .wrap{position:relative;width:270px;height:270px;margin:12px auto}
 .ptr{position:absolute;top:-12px;left:50%;transform:translateX(-50%);border-left:13px solid transparent;border-right:13px solid transparent;border-top:24px solid #facc15;z-index:10}
 canvas{width:100%;height:100%;border-radius:50%;border:5px solid #334155}
@@ -36,14 +35,21 @@ input,select{width:100%;padding:11px;margin:8px 0;border-radius:8px;border:1px s
     <div class="bal">الرصيد: <span id="pts">30</span> ل.س</div>
     <button class="t-btn t-dep" onclick="openD()">➕ شحن</button>
   </div>
-  <div class="ad">
-    <iframe width="320" height="50" scrolling="no" srcdoc="<body style='margin:0'><script>atOptions={'key':'48e0d8240ed11d20fd9e8f6a0162ba56','format':'iframe','height':50,'width':320,'params':{}};<\/script><script data-cfasync='false' src='https://bauval.org'><\/script></body>"></iframe>
-  </div>
   <div class="wrap"><div class="ptr"></div><canvas id="w" width="300" height="300"></canvas></div>
   <div class="msg" id="msg">هدية البداية 30 ل.س! تكلفة اللفة 10 ل.س</div>
   <button class="btn" id="sBtn" onclick="spin()">🎯 أدر العجلة (10 ل.س)</button>
   <div class="ad">
-    <iframe width="300" height="250" scrolling="no" srcdoc="<body style='margin:0'><script>atOptions={'key':'d8a9d080e2235c0d5eae63967ce6afa7','format':'iframe','height':250,'width':300,'params':{}};<\/script><script data-cfasync='false' src='https://bauval.org/22/d8a9d080e2235c0d5eae63967ce6afa7'><\/script></body>"></iframe>
+    <script>
+      atOptions = {
+        'key' : 'd8a9d080e2235c0d5eae63967ce6afa7',
+        'format' : 'iframe',
+        'height' : 250,
+        'width' : 300,
+        'params' : {}
+      };
+    </script>
+    <script data-cfasync="false" src="https://bauval.org/22/d8a9d080e2235c0d5eae63967ce6afa7
+"></script>
   </div>
   <button class="btn btn-w" onclick="openW()">💰 سحب الأرباح (الحد الأدنى 2500 ل.س)</button>
 </div>
@@ -52,7 +58,7 @@ input,select{width:100%;padding:11px;margin:8px 0;border-radius:8px;border:1px s
 <div class="modal" id="aMod"><div class="m-in"><h3>🔐 لوحة إدارة الأكواد</h3><input type="password" id="aPass" placeholder="أدخل كلمة المرور السرية"><button class="btn" id="aLoginBtn" onclick="checkAdm()">دخول</button><div id="aPanel" style="display:none"><select id="aVal"><option value="100">بطاقة 100 ل.س</option><option value="250">بطاقة 250 ل.س</option><option value="500">بطاقة 500 ل.س</option><option value="1000">بطاقة 1000 ل.س</option><option value="2500">بطاقة 2500 ل.س</option></select><button class="btn" onclick="genCard()">✨ توليد بطاقة جديدة</button><input type="text" id="gOut" readonly placeholder="سيظهر كود البطاقة هنا"><button class="btn" style="background:#0284c7" onclick="copyCard()">📋 نسخ الكود</button><input type="text" id="newSecret" placeholder="تغيير مفتاح التشفير السري"><button class="btn" style="background:#8b5cf6" onclick="updSec()">💾 حفظ مفتاح التشفير</button></div><button class="btn" style="background:#475569" onclick="closeM('aMod')">إغلاق</button><div class="msg" id="aMsg"></div></div></div>
 <script>
 const MIN=2500,COST=10,BONUS=30,ADMIN_PIN="10037638";
-let SECRET=localStorage.getItem("wheel_sec_v23")||"MAHER2026";
+let SECRET=localStorage.getItem("wheel_sec_v24")||"MAHER2026";
 const segs=[
   {l:"لفة مجانية 🎁",v:999999,c:"#10b981",p:30},
   {l:"-25",v:-25,c:"#dc2626",p:16},
@@ -65,10 +71,10 @@ const segs=[
 ];
 const cv=document.getElementById("w"),ctx=cv.getContext("2d"),tot=segs.length,arc=2*Math.PI/tot;
 let ang=0,spinning=false,muted=false,lastIdx=-1,actx=null,taps=0,tapT=null,freeSpin=false;
-let saved=localStorage.getItem("wheel_syp_v23");
+let saved=localStorage.getItem("wheel_syp_v24");
 let pts=saved===null?BONUS:parseInt(saved);
-if(saved===null)localStorage.setItem("wheel_syp_v23",pts);
-let used=JSON.parse(localStorage.getItem("used_codes_v23")||"[]");
+if(saved===null)localStorage.setItem("wheel_syp_v24",pts);
+let used=JSON.parse(localStorage.getItem("used_codes_v24")||"[]");
 
 function signCode(r,v){let h=0,s=r+"-"+v+"-"+SECRET;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%104729;return h.toString(36).toUpperCase().padStart(4,"0");}
 function verifyCode(c){const p=c.split("-");if(p.length!==3)return 0;const r=p[0],v=parseInt(p[1],36),sig=p[2];return isNaN(v)||v<=0||signCode(r,v)!==sig?0:v;}
@@ -76,20 +82,21 @@ function admTap(){clearTimeout(tapT);if(++taps>=10){taps=0;document.getElementBy
 function checkAdm(){const p=document.getElementById("aPass").value.trim(),m=document.getElementById("aMsg");if(p===ADMIN_PIN){document.getElementById("aPanel").style.display="block";document.getElementById("aLoginBtn").style.display="none";document.getElementById("aPass").style.display="none";m.style.color="#4ade80";m.innerText="✅ تم الدخول للوحة الإدارة";}else{m.style.color="#f87171";m.innerText="❌ كلمة المرور غير صحيحة!";}}
 function genCard(){const v=parseInt(document.getElementById("aVal").value),r=Math.random().toString(36).substring(2,6).toUpperCase(),code=r+"-"+v.toString(36).toUpperCase()+"-"+signCode(r,v);document.getElementById("gOut").value=code;document.getElementById("aMsg").innerText="✅ تم توليد بطاقة بقيمة "+v+" ل.س";}
 function copyCard(){const i=document.getElementById("gOut");if(i.value){i.removeAttribute("readonly");i.select();i.setSelectionRange(0,99999);document.execCommand("copy");i.setAttribute("readonly","true");document.getElementById("aMsg").innerText="📋 تم نسخ الكود بنجاح!";}}
-function updSec(){const ns=document.getElementById("newSecret").value.trim().toUpperCase();if(ns){SECRET=ns;localStorage.setItem("wheel_sec_v23",SECRET);document.getElementById("aMsg").innerText="✅ تم التحديث إلى: "+SECRET;}}
+function updSec(){const ns=document.getElementById("newSecret").value.trim().toUpperCase();if(ns){SECRET=ns;localStorage.setItem("wheel_sec_v24",SECRET);document.getElementById("aMsg").innerText="✅ تم التحديث إلى: "+SECRET;}}
 function playSnd(e){if(muted)return;if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();const t=actx.createOscillator(),o=actx.createGain();t.connect(o);o.connect(actx.destination);const n=actx.currentTime;if(e==="tick"){t.type="triangle";t.frequency.setValueAtTime(600,n);t.frequency.exponentialRampToValueAtTime(150,n+.04);o.gain.setValueAtTime(.15,n);o.gain.exponentialRampToValueAtTime(.01,n+.04);t.start(n);t.stop(n+.04);}else if(e==="win"){t.type="sine";t.frequency.setValueAtTime(523,n);t.frequency.setValueAtTime(659,n+.1);t.frequency.setValueAtTime(784,n+.2);o.gain.setValueAtTime(.25,n);o.gain.exponentialRampToValueAtTime(.01,n+.45);t.start(n);t.stop(n+.45);}else if(e==="lose"){t.type="sawtooth";t.frequency.setValueAtTime(300,n);t.frequency.linearRampToValueAtTime(120,n+.5);o.gain.setValueAtTime(.25,n);o.gain.exponentialRampToValueAtTime(.01,n+.5);t.start(n);t.stop(n+.5);}}
 function toggleMute(){muted=!muted;document.getElementById("mBtn").innerText=muted?"🔇":"🔊";}
 function getIdx(e){const t=(e%(2*Math.PI)+2*Math.PI)%(2*Math.PI);return Math.floor((1.5*Math.PI-t+2*Math.PI)%(2*Math.PI)/arc);}
 function pickWeighted(){const e=segs.reduce((s,x)=>s+x.p,0);let t=Math.random()*e;for(let i=0;i<tot;i++){if(t<segs[i].p)return i;t-=segs[i].p;}return 0;}
 function draw(){ctx.clearRect(0,0,300,300);for(let i=0;i<tot;i++){const a=ang+i*arc;ctx.beginPath();ctx.fillStyle=segs[i].c;ctx.moveTo(150,150);ctx.arc(150,150,145,a,a+arc);ctx.fill();ctx.save();ctx.translate(150,150);ctx.rotate(a+arc/2);ctx.textAlign="right";ctx.fillStyle="#fff";ctx.font="bold 12px system-ui";const txt=(segs[i].v!==0&&segs[i].v!==999999)?segs[i].l+" ل.س":segs[i].l;ctx.fillText(txt,136,5);ctx.restore();}ctx.beginPath();ctx.fillStyle="#0f172a";ctx.arc(150,150,20,0,2*Math.PI);ctx.fill();}
-function spin(){if(spinning)return;const e=document.getElementById("msg");if(!freeSpin){if(pts<COST){e.style.color="#f87171";e.innerText=`⚠️ رصيدك (${pts} ل.س) غير كافٍ! اشحن رصيدك للمتابعة.`;playSnd("lose");return;}pts-=COST;localStorage.setItem("wheel_syp_v23",pts);document.getElementById("pts").innerText=pts;e.style.color="#fbbf24";e.innerText=`تم خصم ${COST} ل.س.. العجلة تدور 🎡`;}else{freeSpin=false;e.style.color="#38bdf8";e.innerText="🎁 جاري استخدام اللفة المجانية.. 🎡";}spinning=true;const t=document.getElementById("sBtn");t.disabled=true;const o=pickWeighted(),n=.18*arc,a=n+Math.random()*(arc-2*n),i=(1.5*Math.PI-(o*arc+a)+4*Math.PI)%(2*Math.PI),l=(ang%(2*Math.PI)+2*Math.PI)%(2*Math.PI),s=(i-l+2*Math.PI)%(2*Math.PI)+12*Math.PI,r=3500,c=performance.now(),d=ang;requestAnimationFrame(function anim(now){const p=Math.min((now-c)/r,1),ease=1-Math.pow(1-p,3);ang=d+s*ease;draw();const cur=getIdx(ang);if(cur!==lastIdx){playSnd("tick");lastIdx=cur;}if(p<1)requestAnimationFrame(anim);else finish(o);});}
-function finish(e){const val=segs[e].v,m=document.getElementById("msg"),b=document.getElementById("sBtn");if(val===999999){freeSpin=true;m.style.color="#38bdf8";m.innerText="🎁 مبروك! ربحت لفة مجانية بدون خصم!";playSnd("win");spinning=false;b.disabled=false;b.innerText="🎁 أدر العجلة (لفة مجانية!)";return;}else if(val>0){pts+=val;m.style.color="#4ade80";m.innerText=`🎉 مبروك! ربحت +${val} ل.س!`;playSnd("win");}else if(val<0){const loss=Math.abs(val);pts=Math.max(0,pts-loss);m.style.color="#ef4444";m.innerText=`💥 خسرت ${loss} ل.س من رصيدك!`;playSnd("lose");}else{m.style.color="#f87171";m.innerText=`😅 حظ أوفر! خسرت قيمة اللفة (${COST} ل.س)`;playSnd("lose");}localStorage.setItem("wheel_syp_v23",pts);document.getElementById("pts").innerText=pts;let n=10;b.innerText=`انتظر ${n} ثانية...`;const i=setInterval(()=>{if(--n<=0){clearInterval(i);spinning=false;b.disabled=false;b.innerText=`🎯 أدر العجلة (${COST} ل.س)`;}else b.innerText=`انتظر ${n} ثانية...`;},1000);}
+function spin(){if(spinning)return;const e=document.getElementById("msg");if(!freeSpin){if(pts<COST){e.style.color="#f87171";e.innerText=`⚠️ رصيدك (${pts} ل.س) غير كافٍ! اشحن رصيدك للمتابعة.`;playSnd("lose");return;}pts-=COST;localStorage.setItem("wheel_syp_v24",pts);document.getElementById("pts").innerText=pts;e.style.color="#fbbf24";e.innerText=`تم خصم ${COST} ل.س.. العجلة تدور 🎡`;}else{freeSpin=false;e.style.color="#38bdf8";e.innerText="🎁 جاري استخدام اللفة المجانية.. 🎡";}spinning=true;const t=document.getElementById("sBtn");t.disabled=true;const o=pickWeighted(),n=.18*arc,a=n+Math.random()*(arc-2*n),i=(1.5*Math.PI-(o*arc+a)+4*Math.PI)%(2*Math.PI),l=(ang%(2*Math.PI)+2*Math.PI)%(2*Math.PI),s=(i-l+2*Math.PI)%(2*Math.PI)+12*Math.PI,r=3500,c=performance.now(),d=ang;requestAnimationFrame(function anim(now){const p=Math.min((now-c)/r,1),ease=1-Math.pow(1-p,3);ang=d+s*ease;draw();const cur=getIdx(ang);if(cur!==lastIdx){playSnd("tick");lastIdx=cur;}if(p<1)requestAnimationFrame(anim);else finish(o);});}
+function finish(e){const val=segs[e].v,m=document.getElementById("msg"),b=document.getElementById("sBtn");if(val===999999){freeSpin=true;m.style.color="#38bdf8";m.innerText="🎁 مبروك! ربحت لفة مجانية بدون خصم!";playSnd("win");spinning=false;b.disabled=false;b.innerText="🎁 أدر العجلة (لفة مجانية!)";return;}else if(val>0){pts+=val;m.style.color="#4ade80";m.innerText=`🎉 مبروك! ربحت +${val} ل.س!`;playSnd("win");}else if(val<0){const loss=Math.abs(val);pts=Math.max(0,pts-loss);m.style.color="#ef4444";m.innerText=`💥 خسرت ${loss} ل.س من رصيدك!`;playSnd("lose");}else{m.style.color="#f87171";m.innerText=`😅 حظ أوفر! خسرت قيمة اللفة (${COST} ل.س)`;playSnd("lose");}localStorage.setItem("wheel_syp_v24",pts);document.getElementById("pts").innerText=pts;let n=10;b.innerText=`انتظر ${n} ثانية...`;const i=setInterval(()=>{if(--n<=0){clearInterval(i);spinning=false;b.disabled=false;b.innerText=`🎯 أدر العجلة (${COST} ل.س)`;}else b.innerText=`انتظر ${n} ثانية...`;},1000);}
 function openW(){document.getElementById("wMod").style.display="flex";document.getElementById("wMsg").innerText="";}
 function openD(){document.getElementById("dMod").style.display="flex";document.getElementById("dMsg").innerText="";document.getElementById("cCode").value="";}
 function closeM(e){document.getElementById(e).style.display="none";}
-function subD(){const e=document.getElementById("cCode").value.trim().toUpperCase(),t=document.getElementById("dMsg");if(!e){t.style.color="#fbbf24";t.innerText="يرجى إدخال كود الشحن.";return;}if(used.includes(e)){t.style.color="#f87171";t.innerText="تم استخدام هذا الكود مسبقاً!";return;}const o=verifyCode(e);if(o>0){pts+=o;used.push(e);localStorage.setItem("wheel_syp_v23",pts);localStorage.setItem("used_codes_v23",JSON.stringify(used));document.getElementById("pts").innerText=pts;t.style.color="#4ade80";t.innerText=`✅ تم شحن +${o} ل.س بنجاح!`;playSnd("win");}else{t.style.color="#f87171";t.innerText="❌ كود الشحن غير صحيح!";playSnd("lose");}}
-function subW(){const e=document.getElementById("wal").value.trim(),t=document.getElementById("wMsg");if(pts<MIN){t.style.color="#fbbf24";t.innerText=`رصيدك (${pts} ل.س) أقل من ${MIN} ل.س.`;return;}if(!e){t.style.color="#fbbf24";t.innerText="أدخل رقم المحفظة أولاً.";return;}pts-=MIN;localStorage.setItem("wheel_syp_v23",pts);document.getElementById("pts").innerText=pts;t.style.color="#4ade80";t.innerText=`تم إرسال طلب سحب ${MIN} ل.س بنجاح!`;}
+function subD(){const e=document.getElementById("cCode").value.trim().toUpperCase(),t=document.getElementById("dMsg");if(!e){t.style.color="#fbbf24";t.innerText="يرجى إدخال كود الشحن.";return;}if(used.includes(e)){t.style.color="#f87171";t.innerText="تم استخدام هذا الكود مسبقاً!";return;}const o=verifyCode(e);if(o>0){pts+=o;used.push(e);localStorage.setItem("wheel_syp_v24",pts);localStorage.setItem("used_codes_v24",JSON.stringify(used));document.getElementById("pts").innerText=pts;t.style.color="#4ade80";t.innerText=`✅ تم شحن +${o} ل.س بنجاح!`;playSnd("win");}else{t.style.color="#f87171";t.innerText="❌ كود الشحن غير صحيح!";playSnd("lose");}}
+function subW(){const e=document.getElementById("wal").value.trim(),t=document.getElementById("wMsg");if(pts<MIN){t.style.color="#fbbf24";t.innerText=`رصيدك (${pts} ل.س) أقل من ${MIN} ل.س.`;return;}if(!e){t.style.color="#fbbf24";t.innerText="أدخل رقم المحفظة أولاً.";return;}pts-=MIN;localStorage.setItem("wheel_syp_v24",pts);document.getElementById("pts").innerText=pts;t.style.color="#4ade80";t.innerText=`تم إرسال طلب سحب ${MIN} ل.س بنجاح!`;}
 document.getElementById("pts").innerText=pts;draw();
 </script>
+<script data-cfasync="false" src="https://bauval.org/14/a38418c7cf527f2cdb1d414215739164"></script>
 </body>
 </html>
